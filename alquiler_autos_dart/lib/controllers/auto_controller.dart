@@ -8,17 +8,23 @@ class AutoController {
       final data = {
         "marca": auto.marca,
         "modelo": auto.modelo,
-        "valorAlquiler": auto.precio, // 🔥 CORREGIDO
-        "anio": auto.anio.toString(), // 🔥 CORREGIDO (string)
-        "disponibilidad": auto.disponible, // 🔥 CORREGIDO
+        "valorAlquiler": auto.precio, 
+        "anio": auto.anio.toString(), 
+        "disponibilidad": auto.disponible, 
         "imagen": auto.imagen
       };
 
+
+
       await ApiService.registrarAuto(data);
+
+
 
     } catch (e) {
       print("ERROR en registrarAuto: $e");
       rethrow;
     }
+
   }
+  
 }

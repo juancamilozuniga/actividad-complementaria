@@ -4,9 +4,7 @@ import 'package:http/http.dart' as http;
 class ApiService {
   static const String baseUrl = 'https://autos-movil.onrender.com/api';
 
-  // =========================
-  // 🚗 AUTOS
-  // =========================
+ 
   static Future<List<dynamic>> getAutosDisponibles() async {
     final res = await http.get(
       Uri.parse('$baseUrl/autos/disponibles'),
@@ -19,9 +17,7 @@ class ApiService {
     throw Exception(res.body);
   }
 
-  // =========================
-  // ➕ REGISTRAR AUTO
-  // =========================
+ 
   static Future<Map<String, dynamic>> registrarAuto(
       Map<String, dynamic> data,
   ) async {
@@ -38,9 +34,7 @@ class ApiService {
     throw Exception(res.body);
   }
 
-  // =========================
-  // 👤 REGISTRAR CLIENTE
-  // =========================
+  
   static Future<Map<String, dynamic>> registrarCliente(
       Map<String, dynamic> data,
   ) async {
@@ -57,9 +51,7 @@ class ApiService {
     throw Exception(res.body);
   }
 
-  // =========================
-  // 📋 ALQUILERES
-  // =========================
+  
   static Future<List<dynamic>> getMisAlquileres(int clienteId) async {
     final res = await http.get(
       Uri.parse('$baseUrl/alquiler/cliente/$clienteId'),
@@ -72,9 +64,7 @@ class ApiService {
     throw Exception(res.body);
   }
 
-  // =========================
-  // 🚘 ALQUILAR
-  // =========================
+
   static Future<Map<String, dynamic>> realizarAlquiler(
       int clienteId,
       int autoId,
@@ -96,9 +86,7 @@ class ApiService {
     throw Exception(res.body);
   }
 
-  // =========================
-  // 🔁 DEVOLVER
-  // =========================
+  
   static Future<void> devolverVehiculo(int alquilerId) async {
     final res = await http.put(
       Uri.parse('$baseUrl/alquiler/devolver/$alquilerId'),

@@ -1,0 +1,9 @@
+node_modules/
+.env
+.dart_tool/
+.packages
+build/
+.vscode/
+.idea/
+.DS_Store
+*.log
